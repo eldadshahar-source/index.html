@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two Ways to Spend Friday — For Laura</title>
+  <meta name="description" content="A private Italian evening for Laura — two ways to spend Friday.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <script>
+    // Configure Tailwind theme tokens for romantic black (#090606) & brushed metallic gold palette
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090606',
+            velvet: '#160f0d',
+            mahogany: '#1e1513',
+            wine: '#4a1e27',
+            gold: '#d4af73',
+            goldHi: '#f3dca8',
+            goldSh: '#9e793e',
+            ivory: '#f6efe4',
+            muted: '#b5a599'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #090606;
+      color: #f6efe4;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Brushed metallic gold foil typography */
+    .gold-foil {
+      background: linear-gradient(120deg, #9e793e 0%, #f3dca8 42%, #d4af73 64%, #8d672d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* 3D perspective stage for double-sided paper sheets */
+    .book-stage {
+      perspective: 2600px;
+      transform-style: preserve-3d;
+    }
+
+    /* Physical double-sided sheet hinged along the left spine */
+    .paper-sheet {
+      position: absolute;
+      inset: 0;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      border-radius: 10px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.85),
+        inset 1px 0 0 rgba(212, 175, 115, 0.25);
+    }
+
+    .paper-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* Cotton-linen back face revealed as a page flips left */
+    .paper-back {
+      transform: rotateY(180deg);
+      background-color: #160f0d;
+      background-image:
+        radial-gradient(circle at 75% 25%, rgba(212, 175, 115, 0.09), transparent 55%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(243, 220, 168, 0.025) 0px,
+          rgba(243, 220, 168, 0.025) 1px,
+          transparent 1px,
+          transparent 5px
+        );
+      border: 1px solid rgba(212, 175, 115, 0.24);
+    }
+
+    /* Subtle cotton paper grain texture */
+    .paper-grain::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.22;
+      background-image: radial-gradient(rgba(243, 220, 168, 0.16) 0.6px, transparent 0.6px);
+      background-size: 6px 6px;
+    }
+
+    /* Flipped sheets rotate smoothly to the left and never block active page clicks */
+    .paper-sheet.is-flipped {
+      transform: rotateY(-172deg);
+      pointer-events: none;
+    }
+
+    /* Active sheet sits flat at 0deg and receives pointer events */
+    .paper-sheet.is-active {
+      transform: rotateY(0deg);
+      pointer-events: auto;
+    }
+
+    /* Upcoming sheets wait in stack order without intercepting clicks */
+    .paper-sheet.is-upcoming {
+      transform: rotateY(0deg);
+      pointer-events: none;
+    }
+
+    /* Spine crease shading along left binding */
+    .spine-crease::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 30px;
+      pointer-events: none;
+      z-index: 15;
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.72) 0%,
+        rgba(243, 220, 168, 0.09) 22%,
+        rgba(158, 121, 62, 0.05) 48%,
+        rgba(0, 0, 0, 0) 100%
+      );
+    }
+
+    /* Folded corner page-turn cue on bottom-right edge */
+    .folded-corner {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 46px;
+      height: 46px;
+      z-index: 25;
+      cursor: pointer;
+      background: linear-gradient(135deg, transparent 50%, rgba(243, 220, 168, 0.28) 50%, rgba(30, 21, 19, 0.96) 52%);
+      border-top-left-radius: 8px;
+      box-shadow: -2px -2px 8px rgba(0, 0, 0, 0.45);
+      transition: width 0.25s ease, height 0.25s ease, background 0.25s ease;
+    }
+
+    .folded-corner:hover {
+      width: 54px;
+      height: 54px;
+      background: linear-gradient(135deg, transparent 50%, rgba(243, 220, 168, 0.52) 50%, rgba(44, 29, 25, 0.98) 52%);
+    }
+
+    /* Subtle scrollbar inside inner containers on compact viewports */
+    .inner-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .inner-scroll::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 115, 0.35);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-ivory select-none">
+  <div class="h-dvh w-full flex flex-col justify-between p-3 sm:p-5 md:p-6 max-w-[1060px] mx-auto">
+
+    <!-- Top Header: Dedication, Page Dots, Sound Toggle & Prev/Next Controls -->
+    <header class="flex items-center justify-between gap-2 px-1 shrink-0">
+      <div class="flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-muted">
+        <span class="font-serif italic text-sm gold-foil tracking-[0.12em]">Laura</span>
+        <span class="text-gold/40">·</span>
+        <span class="hidden sm:inline">Friday Evening</span>
+      </div>
+
+      <!-- Page Indicator Dots (I/V through V/V) -->
+      <div class="flex items-center gap-1.5" aria-label="Page indicators">
+        <button type="button" onclick="goToPage(1)" aria-label="Go to Page I of V" class="step-dot w-2 h-2 rounded-full bg-gold transition-all cursor-pointer"></button>
+        <button type="button" onclick="goToPage(2)" aria-label="Go to Page II of V" class="step-dot w-2 h-2 rounded-full bg-gold/30 transition-all cursor-pointer"></button>
+        <button type="button" onclick="goToPage(3)" aria-label="Go to Page III of V" class="step-dot w-2 h-2 rounded-full bg-gold/30 transition-all cursor-pointer"></button>
+        <button type="button" onclick="goToPage(4)" aria-label="Go to Page IV of V" class="step-dot w-2 h-2 rounded-full bg-gold/30 transition-all cursor-pointer"></button>
+        <button type="button" onclick="goToPage(5)" aria-label="Go to Page V of V" class="step-dot w-2 h-2 rounded-full bg-gold/30 transition-all cursor-pointer"></button>
+      </div>
+
+      <!-- Sound Toggle & Previous / Next Controls -->
+      <nav aria-label="Book page navigation" class="flex items-center gap-1.5 sm:gap-2">
+        <button
+          id="btn-sound"
+          type="button"
+          onclick="togglePaperSound()"
+          aria-pressed="true"
+          title="Toggle paper rustle sound"
+          class="px-2.5 py-1.5 rounded-md border border-gold/30 bg-velvet/90 text-gold text-[10px] uppercase tracking-[0.16em] transition hover:border-gold hover:text-goldHi cursor-pointer"
+        >
+          Sound: On
+        </button>
+        <button
+          id="btn-prev"
+          type="button"
+          onclick="prevPage()"
+          disabled
+          class="px-2.5 sm:px-3 py-1.5 rounded-md border border-gold/35 bg-velvet/90 text-ivory text-[10px] uppercase tracking-[0.2em] transition hover:border-gold hover:text-gold disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+        >
+          ← Prev
+        </button>
+        <button
+          id="btn-next"
+          type="button"
+          onclick="nextPage()"
+          class="px-2.5 sm:px-3 py-1.5 rounded-md border border-gold/60 bg-wine/75 text-ivory text-[10px] uppercase tracking-[0.2em] transition hover:bg-gold hover:text-obsidian cursor-pointer"
+        >
+          Next →
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main 3D Book Stage -->
+    <main id="book-stage" class="book-stage relative flex-1 w-full my-2.5 sm:my-3 min-h-0">
+
+      <!-- =====================================================
+           PAGE I / V: COVER
+           ===================================================== -->
+      <section
+        id="page-1"
+        data-page="1"
+        class="paper-sheet is-active"
+      >
+        <div class="paper-face paper-back flex items-center justify-center p-6 text-center">
+          <div class="border border-gold/20 rounded-lg p-6 max-w-xs">
+            <div class="font-serif italic text-xl gold-foil">For Laura</div>
+            <div class="text-[10px] uppercase tracking-[0.26em] text-muted mt-1">Friday · December 18</div>
+          </div>
+        </div>
+
+        <div
+          style="background-image: linear-gradient(180deg, rgba(9,6,6,0.58), rgba(9,6,6,0.9)), url('https://recipegeni-6ij6jnyt.on.adaptive.ai/cdn/dZbMTTe3P7CCkgg4r9wPbYzn3hnxrNHd.png'); background-size: cover; background-position: center;"
+          class="paper-face paper-grain spine-crease flex flex-col justify-between p-5 sm:p-8 md:p-10 border border-gold/35"
+        >
+          <div class="pointer-events-none absolute inset-2.5 sm:inset-4 border border-gold/25 rounded-lg"></div>
+
+          <div class="relative z-10 text-center text-[10px] uppercase tracking-[0.32em] text-ivory/75">
+            A Private Invitation
+          </div>
+
+          <div class="relative z-10 max-w-xl mx-auto text-center my-auto px-2">
+            <div class="text-xs sm:text-sm font-medium uppercase tracking-[0.42em] gold-foil">
+              FOR LAURA
+            </div>
+            <h1 class="font-serif font-medium text-[36px] sm:text-[52px] md:text-[62px] leading-[0.94] my-2.5 sm:my-3.5 text-ivory">
+              Two Ways to Spend<br>Friday
+            </h1>
+            <p class="font-serif italic text-lg sm:text-xl md:text-2xl text-ivory/90">
+              One evening. Made for us.
+            </p>
+            <div class="mt-4 sm:mt-5 text-[11px] sm:text-xs uppercase tracking-[0.24em] text-gold">
+              Friday · December 18 · Around 5:00 PM
+            </div>
+            <div class="mt-5 sm:mt-6">
+              <button
+                type="button"
+                onclick="nextPage()"
+                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-gold/80 bg-wine/90 text-ivory text-[11px] uppercase tracking-[0.22em] transition hover:bg-gold hover:text-obsidian cursor-pointer"
+              >
+                <span>Turn to Page II</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="relative z-10 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-muted px-1 pr-10">
+            <span>Swipe, keys or corner</span>
+            <span class="font-serif italic text-xs text-gold tracking-[0.2em]">I / V</span>
+            <span>For Laura</span>
+          </div>
+
+          <button
+            type="button"
+            onclick="nextPage()"
+            aria-label="Turn to Page II"
+            title="Turn the page"
+            class="folded-corner"
+          ></button>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           PAGE II / V: AT HOME (FOCACCIA, WINE & ADDRESS)
+           ===================================================== -->
+      <section
+        id="page-2"
+        data-page="2"
+        class="paper-sheet is-upcoming"
+      >
+        <div class="paper-face paper-back flex items-center justify-center p-6 text-center">
+          <div class="border border-gold/20 rounded-lg p-6 max-w-xs">
+            <div class="font-serif italic text-xl gold-foil">01 · At Home</div>
+            <div class="text-[10px] uppercase tracking-[0.22em] text-muted mt-1">951 E Front Street, Apt 414 · Boise</div>
+          </div>
+        </div>
+
+        <div
+          style="background-image: radial-gradient(circle at 50% 15%, #1e1513 0%, #160f0d 62%, #090606 100%);"
+          class="paper-face paper-grain spine-crease flex flex-col justify-between p-4 sm:p-6 md:p-8 border border-gold/30"
+        >
+          <div class="pointer-events-none absolute inset-2.5 sm:inset-3.5 border border-gold/20 rounded-lg"></div>
+
+          <div class="relative z-10 max-w-[940px] w-full mx-auto my-auto min-h-0 max-h-full overflow-y-auto inner-scroll px-1">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-center bg-mahogany/90 border border-gold/25 rounded-lg p-3.5 sm:p-5">
+              <!-- Focaccia & Wine Hero Photograph (No Cheese Photo) -->
+              <div class="md:col-span-5 flex flex-col gap-2">
+                <figure class="m-0 overflow-hidden rounded-md border border-gold/25 bg-obsidian h-[175px] sm:h-[225px]">
+                  <img
+                    src="https://recipegeni-6ij6jnyt.on.adaptive.ai/cdn/dZbMTTe3P7CCkgg4r9wPbYzn3hnxrNHd.png"
+                    alt="Freshly baked Italian focaccia and a bottle of wine"
+                    class="w-full h-full object-cover object-center"
+                    onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22700%22 height=%22460%22 viewBox=%220 0 700 460%22%3E%3Crect width=%22700%22 height=%22460%22 fill=%22%23160f0d%22/%3E%3Crect x=%2218%22 y=%2218%22 width=%22664%22 height=%22424%22 fill=%22none%22 stroke=%22%23d4af73%22 stroke-opacity=%220.4%22/%3E%3Ctext x=%22350%22 y=%22222%22 fill=%22%23f3dca8%22 font-family=%22Georgia,serif%22 font-size=%2228%22 text-anchor=%22middle%22%3EItalian Focaccia %26amp; Wine%3C/text%3E%3Ctext x=%22350%22 y=%22254%22 fill=%22%23b5a599%22 font-family=%22sans-serif%22 font-size=%2214%22 letter-spacing=%223%22 text-anchor=%22middle%22%3E951 E FRONT STREET, APT 414 · BOISE%3C/text%3E%3C/svg%3E';"
+                  >
+                </figure>
+                <p class="text-[10px] uppercase tracking-[0.18em] text-gold/95 text-center">
+                  951 E Front Street, Apt 414 · Boise
+                </p>
+              </div>
+
+              <!-- At Home Editorial Details -->
+              <div class="md:col-span-7 flex flex-col justify-between">
+                <div>
+                  <div class="text-[10px] uppercase tracking-[0.24em] text-gold font-medium">
+                    01 · AT HOME · 951 E FRONT STREET, APT 414 · BOISE
+                  </div>
+                  <h2 class="font-serif font-medium text-[26px] sm:text-[34px] leading-[1.05] mt-1 mb-1 text-ivory">
+                    A Private Italian Evening
+                  </h2>
+                  <p class="font-serif italic text-base sm:text-lg text-gold/95 leading-snug">
+                    No reservations, no dress code — just a warm, unhurried evening made for us.
+                  </p>
+
+                  <ul class="list-none p-0 mt-2.5 mb-3 border-t border-gold/15 divide-y divide-gold/10 text-xs sm:text-[13px] text-ivory/90">
+                    <li class="py-1.5">Freshly baked Italian focaccia paired with a bottle of wine</li>
+                    <li class="py-1.5">Candlelight, cozy surroundings &amp; our music</li>
+                    <li class="py-1.5">No dress code at all — comfortable, intimate &amp; relaxed</li>
+                    <li class="py-1.5">Hosted at 951 E Front Street, Apt 414 · Boise</li>
+                  </ul>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onclick="pickAndGoToConfirmation('home')"
+                      class="px-4 py-2 rounded-md bg-gold text-obsidian text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-medium transition hover:bg-goldHi cursor-pointer"
+                    >
+                      Choose At Home →
+                    </button>
+                    <button
+                      type="button"
+                      onclick="goToPage(4)"
+                      class="px-3.5 py-2 rounded-md border border-gold/45 bg-velvet/80 text-ivory text-[10px] sm:text-[11px] uppercase tracking-[0.18em] transition hover:border-gold hover:text-gold cursor-pointer"
+                    >
+                      Go to Choices
+                    </button>
+                  </div>
+                  <span class="text-[10px] uppercase tracking-[0.18em] text-muted">
+                    Friday · Around 5:00 PM
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative z-10 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-muted px-1 pr-10 pt-1 shrink-0">
+            <button type="button" onclick="prevPage()" class="hover:text-gold transition cursor-pointer uppercase tracking-[0.18em]">
+              ← Cover
+            </button>
+            <span class="font-serif italic text-xs text-gold tracking-[0.2em]">II / V</span>
+            <button type="button" onclick="nextPage()" class="hover:text-gold transition cursor-pointer uppercase tracking-[0.18em]">
+              Tavolàta →
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="nextPage()"
+            aria-label="Turn to Page III"
+            title="Turn the page"
+            class="folded-corner"
+          ></button>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           PAGE III / V: TAVOLÀTA
+           ===================================================== -->
+      <section
+        id="page-3"
+        data-page="3"
+        class="paper-sheet is-upcoming"
+      >
+        <div class="paper-face paper-back flex items-center justify-center p-6 text-center">
+          <div class="border border-gold/20 rounded-lg p-6 max-w-xs">
+            <div class="font-serif italic text-xl gold-foil">02 · Tavolàta</div>
+            <div class="text-[10px] uppercase tracking-[0.22em] text-muted mt-1">524 W Grove St · Downtown Boise</div>
+          </div>
+        </div>
+
+        <div
+          style="background-image: radial-gradient(circle at 50% 15%, #1e1513 0%, #160f0d 62%, #090606 100%);"
+          class="paper-face paper-grain spine-crease flex flex-col justify-between p-4 sm:p-6 md:p-8 border border-gold/30"
+        >
+          <div class="pointer-events-none absolute inset-2.5 sm:inset-3.5 border border-gold/20 rounded-lg"></div>
+
+          <div class="relative z-10 max-w-[940px] w-full mx-auto my-auto min-h-0 max-h-full overflow-y-auto inner-scroll px-1">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-center bg-mahogany/90 border border-gold/25 rounded-lg p-3.5 sm:p-5">
+              <!-- Tavolàta Editorial Details -->
+              <div class="md:col-span-7 flex flex-col justify-between">
+                <div>
+                  <div class="text-[10px] uppercase tracking-[0.24em] text-gold font-medium">
+                    02 · 524 W GROVE ST · DOWNTOWN BOISE · DINNER · DAILY 4–10 PM
+                  </div>
+                  <h2 class="font-serif font-medium text-[26px] sm:text-[34px] leading-[1.05] mt-1 mb-1 text-ivory">
+                    An Evening at Tavolàta
+                  </h2>
+                  <p class="font-serif italic text-base sm:text-lg text-gold/95 leading-snug">
+                    House-made pasta, Italian wine, and an inviting dining room, patio or bar.
+                  </p>
+
+                  <ul class="list-none p-0 mt-2.5 mb-2.5 border-t border-gold/15 divide-y divide-gold/10 text-xs sm:text-[13px] text-ivory/90">
+                    <li class="py-1.5">Fresh house-made pasta, made daily</li>
+                    <li class="py-1.5">Italian-inspired seasonal dishes &amp; curated wine list</li>
+                    <li class="py-1.5">Welcoming dining room, patio or bar</li>
+                  </ul>
+
+                  <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.15em] text-gold/95 pt-1">
+                    524 W Grove St · Downtown Boise · DINNER · DAILY 4–10 PM
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+                  <button
+                    type="button"
+                    onclick="pickAndGoToConfirmation('tavolata')"
+                    class="px-4 py-2 rounded-md bg-gold text-obsidian text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-medium transition hover:bg-goldHi cursor-pointer"
+                  >
+                    Choose Tavolàta →
+                  </button>
+                  <span class="text-[10px] uppercase tracking-[0.18em] text-muted">
+                    Friday · Around 5:00 PM
+                  </span>
+                </div>
+              </div>
+
+              <!-- Tavolàta Dining Room & Pasta Photography -->
+              <div class="md:col-span-5 grid grid-cols-2 md:grid-cols-1 gap-2.5">
+                <figure class="m-0 overflow-hidden rounded-md border border-gold/25 bg-obsidian h-[102px] sm:h-[120px]">
+                  <img
+                    src="https://cdn.sanity.io/images/t34vvqit/production/8c98f7bfc0b4e6acad10810ca01ee6c056c6acf6-1000x667.jpg?auto=format&fit=clip&q=75&w=2048"
+                    alt="Tavolàta dining room in Downtown Boise"
+                    class="w-full h-full object-cover object-center"
+                    onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22700%22 height=%22420%22 viewBox=%220 0 700 420%22%3E%3Crect width=%22700%22 height=%22420%22 fill=%22%23160f0d%22/%3E%3Crect x=%2216%22 y=%2216%22 width=%22668%22 height=%22388%22 fill=%22none%22 stroke=%22%23d4af73%22 stroke-opacity=%220.4%22/%3E%3Ctext x=%22350%22 y=%22205%22 fill=%22%23f3dca8%22 font-family=%22Georgia,serif%22 font-size=%2226%22 text-anchor=%22middle%22%3ETavol%C3%A0ta Dining Room%3C/text%3E%3Ctext x=%22350%22 y=%22236%22 fill=%22%23b5a599%22 font-family=%22sans-serif%22 font-size=%2213%22 letter-spacing=%222%22 text-anchor=%22middle%22%3E524 W GROVE ST · DOWNTOWN BOISE%3C/text%3E%3C/svg%3E';"
+                  >
+                </figure>
+                <figure class="m-0 overflow-hidden rounded-md border border-gold/25 bg-obsidian h-[102px] sm:h-[120px]">
+                  <img
+                    src="https://cdn.sanity.io/images/t34vvqit/production/0c28f5d75c5f64077b5daef69400271142716412-1000x667.jpg?auto=format&fit=clip&q=75&w=2048"
+                    alt="House-made pasta at Tavolàta"
+                    class="w-full h-full object-cover object-center"
+                    onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22700%22 height=%22420%22 viewBox=%220 0 700 420%22%3E%3Crect width=%22700%22 height=%22420%22 fill=%22%23160f0d%22/%3E%3Crect x=%2216%22 y=%2216%22 width=%22668%22 height=%22388%22 fill=%22none%22 stroke=%22%23d4af73%22 stroke-opacity=%220.4%22/%3E%3Ctext x=%22350%22 y=%22205%22 fill=%22%23f3dca8%22 font-family=%22Georgia,serif%22 font-size=%2226%22 text-anchor=%22middle%22%3EFresh House-Made Pasta%3C/text%3E%3Ctext x=%22350%22 y=%22236%22 fill=%22%23b5a599%22 font-family=%22sans-serif%22 font-size=%2213%22 letter-spacing=%222%22 text-anchor=%22middle%22%3EDINNER · DAILY 4–10 PM%3C/text%3E%3C/svg%3E';"
+                  >
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative z-10 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-muted px-1 pr-10 pt-1 shrink-0">
+            <button type="button" onclick="prevPage()" class="hover:text-gold transition cursor-pointer uppercase tracking-[0.18em]">
+              ← At Home
+            </button>
+            <span class="font-serif italic text-xs text-gold tracking-[0.2em]">III / V</span>
+            <button type="button" onclick="nextPage()" class="hover:text-gold transition cursor-pointer uppercase tracking-[0.18em]">
+              Choose →
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="nextPage()"
+            aria-label="Turn to Page IV"
+            title="Turn the page"
+            class="folded-corner"
+          ></button>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           PAGE IV / V: SELECTION SPREAD WITH SMALL THUMBNAILS
+           ===================================================== -->
+      <section
+        id="page-4"
+        data-page="4"
+        class="paper-sheet is-upcoming"
+      >
+        <div class="paper-face paper-back flex items-center justify-center p-6 text-center">
+          <div class="border border-gold/20 rounded-lg p-6 max-w-xs">
+            <div class="font-serif italic text-xl gold-foil">It’s Settled, Laura</div>
+            <div class="text-[10px] uppercase tracking-[0.22em] text-muted mt-1">Friday · December 18</div>
+          </div>
+        </div>
+
+        <div
+          style="background-image: radial-gradient(circle at 50% 20%, #1e1513 0%, #160f0d 65%, #090606 100%);"
+          class="paper-face paper-grain spine-crease flex flex-col justify-between p-4 sm:p-6 md:p-8 border border-gold/30"
+        >
+          <div class="pointer-events-none absolute inset-2.5 sm:inset-3.5 border border-gold/20 rounded-lg"></div>
+
+          <div class="relative z-10 text-center max-w-lg mx-auto pt-0.5 shrink-0">
+            <div class="text-[10px] uppercase tracking-[0.3em] text-gold font-medium">
+              Friday · December 18 · Around 5:00 PM
+            </div>
+            <h2 class="font-serif font-medium text-[26px] sm:text-[34px] leading-[1.06] mt-0.5 text-ivory">
+              Choose your evening, <span class="italic gold-foil">Laura</span>.
+            </h2>
+          </div>
+
+          <div class="relative z-10 max-w-[780px] w-full mx-auto my-auto min-h-0 max-h-full overflow-y-auto inner-scroll px-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5">
+              <!-- At Home Selection Card -->
+              <div
+                id="choice-card-home"
+                class="bg-mahogany/95 border border-gold/25 rounded-lg p-3.5 sm:p-4 flex flex-col justify-between transition"
+              >
+                <div>
+                  <div class="overflow-hidden rounded-md border border-gold/25 bg-obsidian h-[82px] sm:h-[96px] mb-2.5">
+                    <img
+                      src="https://recipegeni-6ij6jnyt.on.adaptive.ai/cdn/dZbMTTe3P7CCkgg4r9wPbYzn3hnxrNHd.png"
+                      alt="At Home focaccia and wine thumbnail"
+                      class="w-full h-full object-cover object-center"
+                      onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22220%22 viewBox=%220 0 600 220%22%3E%3Crect width=%22600%22 height=%22220%22 fill=%22%23160f0d%22/%3E%3Ctext x=%22300%22 y=%22118%22 fill=%22%23f3dca8%22 font-family=%22Georgia,serif%22 font-size=%2222%22 text-anchor=%22middle%22%3EAt Home · Focaccia %26amp; Wine%3C/text%3E%3C/svg%3E';"
+                    >
+                  </div>
+                  <div class="text-[10px] uppercase tracking-[0.2em] text-gold">01 · 951 E FRONT STREET, APT 414 · BOISE</div>
+                  <h3 class="font-serif font-medium text-2xl leading-tight mt-0.5 mb-1 text-ivory">
+                    At Home
+                  </h3>
+                  <p class="text-xs text-muted leading-snug mb-3">
+                    Focaccia &amp; a bottle of wine · Candlelight &amp; music
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onclick="selectAndAdvance('home')"
+                  class="w-full py-2.5 px-4 rounded-md border border-gold bg-gold text-obsidian text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-medium transition hover:bg-goldHi cursor-pointer"
+                >
+                  Choose At Home
+                </button>
+              </div>
+
+              <!-- Tavolàta Selection Card -->
+              <div
+                id="choice-card-tavolata"
+                class="bg-mahogany/95 border border-gold/25 rounded-lg p-3.5 sm:p-4 flex flex-col justify-between transition"
+              >
+                <div>
+                  <div class="overflow-hidden rounded-md border border-gold/25 bg-obsidian h-[82px] sm:h-[96px] mb-2.5">
+                    <img
+                      src="https://cdn.sanity.io/images/t34vvqit/production/0c28f5d75c5f64077b5daef69400271142716412-1000x667.jpg?auto=format&fit=clip&q=75&w=2048"
+                      alt="Tavolàta fresh pasta thumbnail"
+                      class="w-full h-full object-cover object-center"
+                      onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22220%22 viewBox=%220 0 600 220%22%3E%3Crect width=%22600%22 height=%22220%22 fill=%22%23160f0d%22/%3E%3Ctext x=%22300%22 y=%22118%22 fill=%22%23f3dca8%22 font-family=%22Georgia,serif%22 font-size=%2222%22 text-anchor=%22middle%22%3ETavol%C3%A0ta · Fresh Pasta%3C/text%3E%3C/svg%3E';"
+                    >
+                  </div>
+                  <div class="text-[10px] uppercase tracking-[0.2em] text-gold">02 · 524 W GROVE ST · BOISE</div>
+                  <h3 class="font-serif font-medium text-2xl leading-tight mt-0.5 mb-1 text-ivory">
+                    Tavolàta
+                  </h3>
+                  <p class="text-xs text-muted leading-snug mb-3">
+                    Fresh pasta &amp; wine · Dining room, patio or bar
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onclick="selectAndAdvance('tavolata')"
+                  class="w-full py-2.5 px-4 rounded-md border border-gold bg-gold text-obsidian text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-medium transition hover:bg-goldHi cursor-pointer"
+                >
+                  Choose Tavolàta
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative z-10 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-muted px-1 pr-10 pt-1 shrink-0">
+            <button type="button" onclick="prevPage()" class="hover:text-gold transition cursor-pointer uppercase tracking-[0.18em]">
+              ← Tavolàta
+            </button>
+            <span class="font-serif italic text-xs text-gold tracking-[0.2em]">IV / V</span>
+            <button type="button" onclick="nextPage()" class="hover:text-gold transition cursor-pointer uppercase tracking-[0.18em]">
+              Selected →
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onclick="nextPage()"
+            aria-label="Turn to Page V"
+            title="Turn the page"
+            class="folded-corner"
+          ></button>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           PAGE V / V: DEDICATED FINAL CONFIRMATION PAGE
+           ===================================================== -->
+      <section
+        id="page-5"
+        data-page="5"
+        class="paper-sheet is-upcoming"
+      >
+        <div class="paper-face paper-back flex items-center justify-center p-6 text-center">
+          <div class="border border-gold/20 rounded-lg p-6 max-w-xs">
+            <div class="font-serif italic text-xl gold-foil">Until Friday, Laura</div>
+            <div class="text-[10px] uppercase tracking-[0.22em] text-muted mt-1">December 18 · Around 5:00 PM</div>
+          </div>
+        </div>
+
+        <div
+          style="background-image: radial-gradient(circle at 50% 20%, #1e1513 0%, #160f0d 65%, #090606 100%);"
+          class="paper-face paper-grain spine-crease flex flex-col justify-between p-4 sm:p-6 md:p-8 border border-gold/35"
+        >
+          <div class="pointer-events-none absolute inset-2.5 sm:inset-3.5 border border-gold/20 rounded-lg"></div>
+
+          <div class="relative z-10 text-center text-[10px] uppercase tracking-[0.3em] text-gold shrink-0">
+            Friday · December 18 · Around 5:00 PM
+          </div>
+
+          <div class="relative z-10 max-w-[920px] w-full mx-auto my-auto min-h-0 max-h-full overflow-y-auto inner-scroll px-1">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-center bg-mahogany/90 border border-gold/25 rounded-lg p-3.5 sm:p-5">
+              <!-- Dark Moody Framed Photograph -->
+              <div class="md:col-span-5">
+                <figure class="relative m-0 overflow-hidden rounded-md border border-gold/30 bg-obsidian h-[160px] sm:h-[220px]">
+                  <img
+                    id="final-photo"
+                    src="https://images.squarespace-cdn.com/content/v1/5a20c0ff6957daa798ab6c9d/1677628810895-FGMLICV9JSIAO2ACF7DZ/Melbourne_Commercial_Photographer_Niki_Schuch__062.jpg"
+                    alt="Dark moody evening atmosphere for Friday"
+                    class="w-full h-full object-cover object-center brightness-75 contrast-110"
+                    onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22700%22 height=%22460%22 viewBox=%220 0 700 460%22%3E%3Crect width=%22700%22 height=%22460%22 fill=%22%23090606%22/%3E%3Crect x=%2218%22 y=%2218%22 width=%22664%22 height=%22424%22 fill=%22none%22 stroke=%22%23d4af73%22 stroke-opacity=%220.4%22/%3E%3Ctext x=%22350%22 y=%22222%22 fill=%22%23f3dca8%22 font-family=%22Georgia,serif%22 font-size=%2226%22 text-anchor=%22middle%22%3EFriday Evening · For Laura%3C/text%3E%3Ctext x=%22350%22 y=%22254%22 fill=%22%23b5a599%22 font-family=%22sans-serif%22 font-size=%2213%22 letter-spacing=%222%22 text-anchor=%22middle%22%3EDECEMBER 18 · AROUND 5:00 PM%3C/text%3E%3C/svg%3E';"
+                  >
+                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/45 to-obsidian/25"></div>
+                  <div class="pointer-events-none absolute bottom-2.5 left-3 right-3 text-[10px] uppercase tracking-[0.2em] text-gold/95">
+                    Friday · December 18 · Around 5:00 PM
+                  </div>
+                </figure>
+              </div>
+
+              <!-- Confirmation Copy & Actions ('Change choice' and 'Copy Choice' only) -->
+              <div class="md:col-span-7 text-center md:text-left">
+                <div id="final-eyebrow" class="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-gold">
+                  Awaiting your selection
+                </div>
+                <h2 class="font-serif font-medium text-[28px] sm:text-[40px] leading-[0.98] my-1 text-ivory">
+                  Then it’s settled, <span class="italic gold-foil">Laura</span>.
+                </h2>
+                <p id="final-headline" class="font-serif italic text-lg sm:text-xl text-goldHi leading-snug mb-1">
+                  Either way, Friday evening is ours.
+                </p>
+                <p id="final-note" class="text-xs sm:text-[13px] text-ivory/90 leading-relaxed">
+                  Choose At Home or Tavolàta on Page IV to set your plan for Friday around 5:00 PM.
+                </p>
+                <div id="final-location" class="mt-2 text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-gold">
+                  Friday · December 18 · Around 5:00 PM
+                </div>
+
+                <div class="mt-3.5 flex flex-wrap items-center justify-center md:justify-start gap-2">
+                  <button
+                    type="button"
+                    onclick="changeChoiceReturn()"
+                    class="px-4 py-2 rounded-full border border-gold/75 bg-wine/85 text-ivory text-[10px] uppercase tracking-[0.2em] transition hover:bg-gold hover:text-obsidian cursor-pointer"
+                  >
+                    Change choice
+                  </button>
+                  <button
+                    id="btn-copy-choice"
+                    type="button"
+                    onclick="copyChoiceMessage()"
+                    class="px-3.5 py-2 rounded-full border border-gold/35 bg-velvet/80 text-gold text-[10px] uppercase tracking-[0.18em] transition hover:border-gold hover:text-goldHi cursor-pointer"
+                  >
+                    Copy Choice
+                  </button>
+                </div>
+
+                <div id="copy-status" role="status" aria-live="polite" class="mt-1.5 min-h-[16px] text-[10px] tracking-[0.14em] text-goldHi/90"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative z-10 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-muted px-1 shrink-0">
+            <button type="button" onclick="prevPage()" class="hover:text-gold transition cursor-pointer uppercase tracking-[0.18em]">
+              ← Choose
+            </button>
+            <span class="font-serif italic text-xs text-gold tracking-[0.2em]">V / V</span>
+            <span>For Laura</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-[10px] uppercase tracking-[0.22em] text-muted/80 shrink-0">
+      Friday · December 18 · Made for Laura
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const TOTAL_PAGES = 5;
+      let currentPage = 1;
+      let selectedEvening = null;
+      let soundEnabled = true;
+      let audioCtx = null;
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let statusTimer = null;
+
+      const choiceDetails = {
+        home: {
+          label: 'At Home',
+          eyebrow: '01 · At Home · 951 E Front Street, Apt 414 · Boise',
+          headline: 'Our place. Our evening.',
+          note: 'Freshly baked Italian focaccia paired with a bottle of wine, candlelight, cozy surroundings & our music at 951 E Front Street, Apt 414 in Boise.',
+          location: '951 E Front Street, Apt 414 · Boise · Friday · Dec 18 · Around 5:00 PM',
+          photoSrc: 'https://recipegeni-6ij6jnyt.on.adaptive.ai/cdn/dZbMTTe3P7CCkgg4r9wPbYzn3hnxrNHd.png',
+          photoAlt: 'Dark romantic Italian focaccia and wine setting for Friday evening'
+        },
+        tavolata: {
+          label: 'Tavolàta',
+          eyebrow: '02 · An Evening at Tavolàta · 524 W Grove St · Downtown Boise',
+          headline: 'A table waiting for us.',
+          note: 'Fresh house-made pasta made daily, Italian-inspired seasonal dishes & curated wine list at Tavolàta, 524 W Grove St · Downtown Boise (Dinner · Daily 4–10 PM).',
+          location: '524 W Grove St · Downtown Boise · Dinner · Daily 4–10 PM · Friday · Dec 18 · Around 5:00 PM',
+          photoSrc: 'https://cdn.sanity.io/images/t34vvqit/production/8c98f7bfc0b4e6acad10810ca01ee6c056c6acf6-1000x667.jpg?auto=format&fit=clip&q=75&w=2048',
+          photoAlt: 'Moody evening dining room at Tavolàta in Downtown Boise'
+        }
+      };
+
+      // Build confirmation text for clipboard copy
+      function buildConfirmationText() {
+        if (selectedEvening && choiceDetails[selectedEvening]) {
+          return 'Laura chose ' + choiceDetails[selectedEvening].label + ' for Friday · Dec 18 · 5:00 PM';
+        }
+        return 'Laura is looking at Friday · Dec 18 · 5:00 PM options';
+      }
+
+      // Display a temporary inline status message without blocking alerts
+      function showStatusMessage(text) {
+        const statusEl = document.getElementById('copy-status');
+        if (!statusEl) return;
+        statusEl.textContent = text;
+        if (statusTimer) {
+          clearTimeout(statusTimer);
+        }
+        statusTimer = setTimeout(function () {
+          statusEl.textContent = '';
+        }, 3200);
+      }
+
+      // Copy choice summary using Clipboard API with execCommand fallback
+      window.copyChoiceMessage = function () {
+        const text = buildConfirmationText();
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            showStatusMessage('Copied: "' + text + '"');
+          }).catch(function () {
+            copyWithExecCommand(text);
+          });
+        } else {
+          copyWithExecCommand(text);
+        }
+      };
+
+      function copyWithExecCommand(text) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          showStatusMessage('Copied: "' + text + '"');
+        } catch (err) {
+          showStatusMessage(text);
+        }
+      }
+
+      // Synthesize a soft paper rustle sound using Web Audio API
+      function playPaperRustle() {
+        if (!soundEnabled) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          const duration = 0.24;
+          const sampleRate = audioCtx.sampleRate;
+          const frameCount = Math.floor(sampleRate * duration);
+          const buffer = audioCtx.createBuffer(1, frameCount, sampleRate);
+          const data = buffer.getChannelData(0);
+
+          for (let i = 0; i < frameCount; i++) {
+            const t = i / frameCount;
+            const envelope = Math.sin(Math.PI * t) * Math.exp(-2.2 * t);
+            data[i] = (Math.random() * 2 - 1) * envelope;
+          }
+
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+
+          const bandpass = audioCtx.createBiquadFilter();
+          bandpass.type = 'bandpass';
+          bandpass.frequency.setValueAtTime(1450, audioCtx.currentTime);
+          bandpass.frequency.exponentialRampToValueAtTime(780, audioCtx.currentTime + duration);
+          bandpass.Q.setValueAtTime(1.15, audioCtx.currentTime);
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + duration);
+
+          noise.connect(bandpass);
+          bandpass.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          noise.start();
+          noise.stop(audioCtx.currentTime + duration);
+        } catch (err) {
+          // Ignore Web Audio errors if blocked by browser policy
+        }
+      }
+
+      // Toggle paper rustle sound on/off
+      window.togglePaperSound = function () {
+        soundEnabled = !soundEnabled;
+        const btn = document.getElementById('btn-sound');
+        if (btn) {
+          btn.textContent = soundEnabled ? 'Sound: On' : 'Sound: Off';
+          btn.setAttribute('aria-pressed', String(soundEnabled));
+        }
+        if (soundEnabled) {
+          playPaperRustle();
+        }
+      };
+
+      // Update Page V confirmation content to match selected option
+      function renderConfirmationPage() {
+        const eyebrowEl = document.getElementById('final-eyebrow');
+        const headlineEl = document.getElementById('final-headline');
+        const noteEl = document.getElementById('final-note');
+        const locationEl = document.getElementById('final-location');
+        const photoEl = document.getElementById('final-photo');
+
+        if (!selectedEvening || !choiceDetails[selectedEvening]) {
+          if (eyebrowEl) eyebrowEl.textContent = 'Awaiting your selection';
+          if (headlineEl) headlineEl.textContent = 'Either way, Friday evening is ours.';
+          if (noteEl) noteEl.textContent = 'Choose At Home or Tavolàta on Page IV to set your plan for Friday around 5:00 PM.';
+          if (locationEl) locationEl.textContent = 'Friday · December 18 · Around 5:00 PM';
+          return;
+        }
+
+        const item = choiceDetails[selectedEvening];
+        if (eyebrowEl) eyebrowEl.textContent = item.eyebrow;
+        if (headlineEl) headlineEl.textContent = item.headline;
+        if (noteEl) noteEl.textContent = item.note;
+        if (locationEl) locationEl.textContent = item.location;
+        if (photoEl) {
+          photoEl.src = item.photoSrc;
+          photoEl.alt = item.photoAlt;
+        }
+      }
+
+      // Highlight selected card on Page IV
+      function updateChoiceCards() {
+        const homeCard = document.getElementById('choice-card-home');
+        const tavolataCard = document.getElementById('choice-card-tavolata');
+        if (homeCard) {
+          homeCard.classList.toggle('border-gold', selectedEvening === 'home');
+          homeCard.classList.toggle('border-gold/25', selectedEvening !== 'home');
+        }
+        if (tavolataCard) {
+          tavolataCard.classList.toggle('border-gold', selectedEvening === 'tavolata');
+          tavolataCard.classList.toggle('border-gold/25', selectedEvening !== 'tavolata');
+        }
+      }
+
+      // Update z-index stacking, flip classes, indicators, and Prev/Next button states
+      // Flipped left stack: p=1..currentPage-1 ordered ascending (z = p) so later flipped pages sit cleanly on top of earlier ones.
+      // Active page: z = 100, pointer-events: auto.
+      // Upcoming right stack: p=currentPage+1..TOTAL_PAGES ordered descending (z = 100 - (p - currentPage)) so earlier upcoming pages sit on top.
+      function syncBookState(shouldPlaySound) {
+        if (shouldPlaySound) {
+          playPaperRustle();
+        }
+
+        for (let p = 1; p <= TOTAL_PAGES; p++) {
+          const sheet = document.getElementById('page-' + p);
+          if (!sheet) continue;
+
+          sheet.classList.remove('is-flipped', 'is-active', 'is-upcoming');
+
+          if (p < currentPage) {
+            sheet.classList.add('is-flipped');
+            sheet.style.zIndex = String(p);
+          } else if (p === currentPage) {
+            sheet.classList.add('is-active');
+            sheet.style.zIndex = '100';
+          } else {
+            sheet.classList.add('is-upcoming');
+            sheet.style.zIndex = String(100 - (p - currentPage));
+          }
+        }
+
+        const prevBtn = document.getElementById('btn-prev');
+        const nextBtn = document.getElementById('btn-next');
+        if (prevBtn) prevBtn.disabled = currentPage <= 1;
+        if (nextBtn) nextBtn.disabled = currentPage >= TOTAL_PAGES;
+
+        const dots = document.querySelectorAll('.step-dot');
+        dots.forEach(function (dot, idx) {
+          if (idx + 1 === currentPage) {
+            dot.classList.remove('bg-gold/30');
+            dot.classList.add('bg-gold', 'scale-125');
+          } else {
+            dot.classList.remove('bg-gold', 'scale-125');
+            dot.classList.add('bg-gold/30');
+          }
+        });
+      }
+
+      // Jump directly to page 1..5
+      window.goToPage = function (target) {
+        const clamped = Math.max(1, Math.min(TOTAL_PAGES, Number(target) || 1));
+        const changed = clamped !== currentPage;
+        currentPage = clamped;
+        syncBookState(changed);
+      };
+
+      // Turn one page forward
+      window.nextPage = function () {
+        if (currentPage < TOTAL_PAGES) {
+          currentPage += 1;
+          syncBookState(true);
+        }
+      };
+
+      // Turn one page backward
+      window.prevPage = function () {
+        if (currentPage > 1) {
+          currentPage -= 1;
+          syncBookState(true);
+        }
+      };
+
+      // Record Laura's selection and advance to Page V
+      window.selectAndAdvance = function (choice) {
+        if (!choiceDetails[choice]) return;
+        selectedEvening = choice;
+        updateChoiceCards();
+        renderConfirmationPage();
+        window.goToPage(5);
+      };
+
+      // Record selection from detail page and advance to Page V
+      window.pickAndGoToConfirmation = function (choice) {
+        window.selectAndAdvance(choice);
+      };
+
+      // Return to selection spread on Page IV
+      window.changeChoiceReturn = function () {
+        window.goToPage(4);
+      };
+
+      // Keyboard Left / Right arrow navigation
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') {
+          window.nextPage();
+        } else if (e.key === 'ArrowLeft') {
+          window.prevPage();
+        }
+      });
+
+      // Stage click/tap on left/right margins & touch swipe gestures
+      const stage = document.getElementById('book-stage');
+      if (stage) {
+        stage.addEventListener('click', function (e) {
+          if (e.target.closest('button, a, input, select, textarea, label')) return;
+          const rect = stage.getBoundingClientRect();
+          const clickX = e.clientX - rect.left;
+          if (clickX < rect.width * 0.22 && currentPage > 1) {
+            window.prevPage();
+          } else if (clickX > rect.width * 0.78 && currentPage < TOTAL_PAGES) {
+            window.nextPage();
+          }
+        });
+
+        stage.addEventListener('touchstart', function (e) {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          touchStartX = e.changedTouches[0].clientX;
+          touchStartY = e.changedTouches[0].clientY;
+        }, { passive: true });
+
+        stage.addEventListener('touchend', function (e) {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          const deltaX = e.changedTouches[0].clientX - touchStartX;
+          const deltaY = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
+            if (deltaX < 0) {
+              window.nextPage();
+            } else {
+              window.prevPage();
+            }
+          }
+        }, { passive: true });
+      }
+
+      renderConfirmationPage();
+      syncBookState(false);
+    })();
+  </script>
+</body>
+</html>
